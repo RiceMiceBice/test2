@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome, Travelers | A Guide to Earth</title>
+    
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #0b0e14;
+            --bg-soft: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-warm: #fbbf24;
+            --accent-earth: #2dd4bf;
+            --accent-love: #f472b6;
+            --gradient-sunrise: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-hover: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.7);
+            --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling enabled */
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%; display: flex;
+            justify-content: center; padding: 1.5rem; z-index: 1000; pointer-events: none;
+        }
+        .nav-bar {
+            pointer-events: auto; background: rgba(11, 14, 20, 0.8);
+            backdrop-filter: blur(12px); padding: 0.8rem 2rem;
+            border-radius: 50px; border: 1px solid var(--glass-border);
+            display: flex; gap: 2rem; box-shadow: var(--shadow-soft);
+        }
+        .nav-bar a {
+            color: var(--text-muted); text-decoration: none; font-weight: 600;
+            font-size: 0.9rem; transition: color 0.3s ease;
+        }
+        .nav-bar a:hover { color: var(--accent-warm); }
+
+        /* --- Header --- */
+        header {
+            height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0b0e14 70%);
+            position: relative; overflow: hidden;
+        }
+        .hero-title {
+            font-size: 5rem; font-weight: 800;
+            background: var(--gradient-sunrise); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; margin-bottom: 1rem;
+            animation: fadeIn 2s ease-out; z-index: 2;
+        }
+        .hero-sub {
+            font-size: 1.2rem; color: var(--text-muted); max-width: 600px;
+            animation: fadeIn 2s ease-out 0.5s backwards; z-index: 2;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 8rem 10%; position: relative; min-height: 80vh;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+        h2 { font-size: 3rem; margin-bottom: 3rem; font-weight: 300; }
+        h2 span { font-weight: 800; color: var(--accent-earth); }
+
+        /* --- Section 1: Humanity Styles --- */
+        .humanity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .trait-card, .achievement-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            padding: 2rem; border-radius: 20px; transition: all 0.4s var(--ease-elastic);
+            cursor: default; margin-bottom: 2rem;
+        }
+        .trait-card:hover {
+            transform: translateY(-5px) scale(1.02); background: var(--glass-hover);
+        }
+        .micro-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .tag {
+            background: rgba(255,255,255,0.1); padding: 0.3rem 0.8rem;
+            border-radius: 20px; font-size: 0.8rem; transition: 0.3s;
+        }
+        .tag:hover { background: var(--accent-earth); color: var(--bg-deep); }
+        
+        .ach-item {
+            background: rgba(255,255,255,0.03); border-radius: 12px;
+            overflow: hidden; transition: 0.4s ease; margin-bottom: 1rem;
+        }
+        .ach-header {
+            padding: 1.2rem; display: flex; justify-content: space-between;
+            align-items: center; cursor: pointer; font-weight: 600;
+        }
+        .ach-content {
+            height: 0; overflow: hidden; padding: 0 1.2rem;
+            color: var(--text-muted); transition: all 0.4s ease;
+        }
+        .ach-item.active { background: rgba(255,255,255,0.08); }
+        .ach-item.active .ach-content { height: auto; padding-bottom: 1.2rem; }
+
+        /* --- Section 2: Golden Record & Gallery --- */
+        .golden-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+        .record-visual {
+            position: relative; width: 100%; display: flex; justify-content: center;
+        }
+        .record-disc {
+            width: 350px; height: 350px; border-radius: 50%;
+            background: conic-gradient(#cfa74a, #f7e698, #cfa74a);
+            box-shadow: 0 0 50px rgba(207, 167, 74, 0.1);
+            position: relative; animation: spin 20s linear infinite;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .record-grooves {
+            width: 95%; height: 95%; border-radius: 50%;
+            border: 2px solid rgba(0,0,0,0.1);
+            background: radial-gradient(transparent 40%, rgba(0,0,0,0.1) 41%, transparent 42%);
+            background-size: 10px 10px;
+        }
+        
+        .gallery-grid {
+            margin-top: 4rem; display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden;
+            border: 1px solid var(--glass-border); cursor: pointer;
+            transition: transform 0.3s ease;
+            background: #000;
+        }
+        .gallery-item:hover { transform: translateY(-5px); border-color: var(--accent-warm); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: contain; }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: rgba(0,0,0,0.8); padding: 1rem;
+            transform: translateY(100%); transition: transform 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        .gallery-desc { font-size: 0.8rem; color: #fff; }
+
+        /* --- Section 3: Earth Layout --- */
+        .earth-layout {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 5rem;
+        }
+        .earth-visual-container {
+            flex: 1; min-width: 300px; display: flex; justify-content: center;
+        }
+        .earth-img {
+            width: 100%; max-width: 500px; 
+            filter: drop-shadow(0 0 50px rgba(45, 212, 191, 0.2));
+            animation: slowRotate 60s infinite linear;
+        }
+        .earth-data-list {
+            flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 1rem;
+        }
+        .earth-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 12px; padding: 1.5rem; cursor: pointer;
+            transition: all 0.3s ease; overflow: hidden; position: relative;
+        }
+        .earth-card:hover, .earth-card.active {
+            background: var(--glass-hover); border-color: var(--accent-earth);
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1.1rem;
+        }
+        .card-content {
+            max-height: 0; opacity: 0; margin-top: 0;
+            transition: all 0.4s ease; color: var(--text-muted); font-size: 0.95rem;
+        }
+        .earth-card.active .card-content {
+            max-height: 150px; opacity: 1; margin-top: 1rem;
+        }
+        .card-icon { color: var(--accent-earth); margin-right: 1rem; }
+
+        /* --- Section 4: Solar System Images --- */
+        .solar-scroll {
+            display: flex; overflow-x: auto; gap: 4rem; padding: 4rem 2rem;
+            align-items: center; scroll-behavior: smooth;
+        }
+        .planet-node {
+            flex: 0 0 auto; display: flex; flex-direction: column; align-items: center;
+            width: 220px; text-align: center; position: relative;
+        }
+        .planet-img-wrapper {
+            height: 200px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem; transition: transform 0.3s var(--ease-elastic);
+        }
+        .planet-node:hover .planet-img-wrapper { transform: scale(1.15); }
+        .planet-img {
+            max-width: 100%; max-height: 100%; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+        .planet-info { opacity: 0.6; transition: 0.3s; }
+        .planet-node:hover .planet-info { opacity: 1; }
+
+        /* --- Section 5: Timeline CSS --- */
+        .timeline-container { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline-container::before {
+            content: ''; position: absolute; left: 50%; top: 0; width: 2px;
+            height: 100%; background: rgba(255,255,255,0.1); transform: translateX(-50%);
+        }
+        .era {
+            margin-bottom: 4rem; position: relative; width: 100%;
+            display: flex; justify-content: center; opacity: 0;
+            transform: translateY(20px); transition: all 0.6s ease;
+        }
+        .era.visible { opacity: 1; transform: translateY(0); }
+        .era-content {
+            width: 45%; background: var(--glass); padding: 1.5rem;
+            border-radius: 15px; position: relative; cursor: pointer;
+            border: 1px solid transparent; transition: 0.3s;
+        }
+        .era-content:hover { border-color: var(--accent-earth); background: var(--glass-hover); }
+        .era:nth-child(odd) { justify-content: flex-start; }
+        .era:nth-child(even) { justify-content: flex-end; }
+        .era::after {
+            content: ''; position: absolute; left: 50%; top: 2rem; width: 16px; height: 16px;
+            background: var(--bg-deep); border: 2px solid var(--accent-earth);
+            border-radius: 50%; transform: translateX(-50%); z-index: 2;
+        }
+        .era-details {
+            max-height: 0; overflow: hidden; transition: max-height 0.5s ease;
+            margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;
+        }
+        .era.active .era-details { max-height: 500px; }
+        .era-year {
+            color: var(--accent-earth); font-weight: 800; font-size: 0.8rem;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes slowRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .humanity-grid, .golden-container, .earth-layout { flex-direction: column; grid-template-columns: 1fr; }
+            .timeline-container::before { left: 20px; }
+            .era { justify-content: flex-end !important; }
+            .era-content { width: 85%; }
+            .era::after { left: 20px; }
+            .hero-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-bar">
+            <a href="#humanity">Humanity</a>
+            <a href="#golden-record">The Message</a>
+            <a href="#earth">Earth</a>
+            <a href="#solar-system">System</a>
+            <a href="#timeline">Timeline</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-title">Welcome, Travelers.</div>
+        <div class="hero-sub">A guide to the inhabitants, history, and home of the species known as <strong>Humans</strong>.</div>
+        <div style="position:absolute; bottom:2rem; color:var(--text-muted); animation: fadeIn 2s infinite alternate;">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HUMANITY -->
+    <section id="humanity">
+        <h2>About <span>Humanity</span></h2>
+        <div class="humanity-grid">
+            
+            <!-- What Humans Are -->
+            <div class="human-bio">
+                <div class="trait-card">
+                    <h3><i class="fas fa-dna" style="color:var(--accent-love)"></i> Biological Form</h3>
+                    <p style="margin-top:1rem; color:var(--text-muted)">We are carbon-based, bipedal primates. We navigate our world through sight, sound, and touch. Our defining trait is our complex brain, capable of abstract thought, emotion, and creativity.</p>
+                    <div class="micro-tags">
+                        <span class="tag">Bipedal</span>
+                        <span class="tag">Endothermic</span>
+                        <span class="tag">Social</span>
+                        <span class="tag">Omnivorous</span>
+                    </div>
+                </div>
+
+                <div class="trait-card">
+                    <h3><i class="fas fa-heart" style="color:var(--accent-love)"></i> Emotional Spectrum</h3>
+                    <p style="margin-top:1rem; color:var(--text-muted)">We are driven by feelings. Love, curiosity, fear, and hope guide our actions more than pure logic.</p>
+                    <div class="micro-tags">
+                        <span class="tag">Empathy</span>
+                        <span class="tag">Art</span>
+                        <span class="tag">Conflict</span>
+                        <span class="tag">Cooperation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What Humanity Has Achieved -->
+            <div class="achievement-container">
+                <h3 style="margin-bottom:1rem; color:var(--text-muted)">Core Pillars</h3>
+                
+                <div class="ach-item" onclick="toggleAch(this)">
+                    <div class="ach-header">
+                        <span>Language & Storytelling</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="ach-content">
+                        We encode knowledge into sound and symbols. This allows us to transmit ideas across generations, creating a collective memory we call "History."
+                    </div>
+                </div>
+
+                <div class="ach-item" onclick="toggleAch(this)">
+                    <div class="ach-header">
+                        <span>Science & Mathematics</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="ach-content">
+                        Our method for understanding the universe. Through observation and logic, we have decoded the laws of physics, chemistry, and biology.
+                    </div>
+                </div>
+
+                <div class="ach-item" onclick="toggleAch(this)">
+                    <div class="ach-header">
+                        <span>Art & Music</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="ach-content">
+                        Expressions of the human experience that transcend language. We arrange vibrations (music) and pigments (art) to evoke emotion.
+                    </div>
+                </div>
+
+                <div class="ach-item" onclick="toggleAch(this)">
+                    <div class="ach-header">
+                        <span>Space Exploration</span>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="ach-content">
+                        Our curiosity has pushed us to leave our home planet. We have walked on our Moon and sent mechanical envoys to the edge of our star system.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE GOLDEN RECORD -->
+    <section id="golden-record" style="background: linear-gradient(to bottom, var(--bg-deep), #13161c);">
+        <h2>The <span>Golden Record</span></h2>
+        
+        <div class="golden-container">
+            <!-- Left: The Disc -->
+            <div class="record-visual">
+                <div class="record-disc" id="recordDisc">
+                    <div class="record-grooves"></div>
+                    <div style="position: absolute; width: 20px; height: 20px; background: #000; border-radius: 50%;"></div>
+                </div>
+            </div>
+            
+            <!-- Right: Info Only -->
+            <div class="record-info">
+                <h3>A Universal Greeting</h3>
+                <p style="color:var(--text-muted); margin: 1rem 0;">
+                    Launched in 1977 aboard Voyager 1 & 2. It contains diagrams, mathematics, and images selected to portray the diversity of life and culture on Earth. It is a time capsule intended for you.
+                </p>
+                <div style="margin-top: 2rem; padding: 1.5rem; background: var(--glass); border-radius: 12px; border: 1px solid var(--glass-border);">
+                    <i class="fas fa-info-circle" style="color:var(--accent-warm);"></i>
+                    <span style="margin-left: 10px; color: var(--text-muted); font-size: 0.9rem;">
+                        The cover displays instructions on how to locate our sun using 14 pulsars.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery of Record Images -->
+        <h3 style="margin-top: 4rem; font-weight: 300;">Encoded <span>Visuals</span></h3>
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <!-- UPDATED COVER IMAGE -->
+                <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/e/ed/Voyager_golden_record_cover_explanation.png" alt="Record Cover Instructions">
+                <div class="gallery-overlay">
+                    <div class="gallery-desc"><strong>The Cover</strong><br>Instructions on how to play the record and map our location using pulsars.</div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <!-- UPDATED HUMAN FORM IMAGE -->
+                <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Pioneer10-plaque.jpg" alt="Human Form">
+                <div class="gallery-overlay">
+                    <div class="gallery-desc"><strong>Human Form</strong><br>Illustration of male and female humans (Pioneer data included on Voyager).</div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg" alt="Earth" style="object-fit: cover;">
+                <div class="gallery-overlay">
+                    <div class="gallery-desc"><strong>Earth</strong><br>Our home planet, composed of water, land, and clouds.</div>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/e/e4/DNA_chemical_structure.svg" alt="DNA Structure" style="background: white; padding: 10px;">
+                <div class="gallery-overlay">
+                    <div class="gallery-desc"><strong>Chemistry</strong><br>Diagrams explaining the chemical basis of life (DNA).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PLANET EARTH -->
+    <section id="earth">
+        <h2>Planet <span>Earth</span></h2>
+        
+        <div class="earth-layout">
+            <!-- Left: Rotating Image -->
+            <div class="earth-visual-container">
+                <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/2/22/Earth_Western_Hemisphere_transparent_background.png" alt="Planet Earth" class="earth-img">
+            </div>
+
+            <!-- Right: Interactive Data List -->
+            <div class="earth-data-list">
+                
+                <div class="earth-card active" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <span><i class="fas fa-wind card-icon"></i>Atmosphere</span>
+                        <i class="fas fa-plus" style="font-size: 0.8rem;"></i>
+                    </div>
+                    <div class="card-content">
+                        <strong>78% Nitrogen, 21% Oxygen.</strong><br>
+                        A thin gaseous shield that protects life from solar radiation and regulates temperature.
+                    </div>
+                </div>
+
+                <div class="earth-card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <span><i class="fas fa-leaf card-icon"></i>Biosphere</span>
+                        <i class="fas fa-plus" style="font-size: 0.8rem;"></i>
+                    </div>
+                    <div class="card-content">
+                        <strong>Teeming with Life.</strong><br>
+                        Home to 8.7 million estimated species. We are the only known planet to harbor life.
+                    </div>
+                </div>
+
+                <div class="earth-card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <span><i class="fas fa-water card-icon"></i>Hydrosphere</span>
+                        <i class="fas fa-plus" style="font-size: 0.8rem;"></i>
+                    </div>
+                    <div class="card-content">
+                        <strong>The Blue Planet.</strong><br>
+                        71% of the surface is covered in liquid water, the essential solvent for our biology.
+                    </div>
+                </div>
+
+                <div class="earth-card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <span><i class="fas fa-city card-icon"></i>Population</span>
+                        <i class="fas fa-plus" style="font-size: 0.8rem;"></i>
+                    </div>
+                    <div class="card-content">
+                        <strong>8 Billion Humans.</strong><br>
+                        We have spread across 7 continents, building vast cities and connecting them digitally.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SOLAR SYSTEM -->
+    <section id="solar-system">
+        <h2>Our <span>Neighborhood</span></h2>
+        <div class="solar-scroll">
+            
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg/600px-The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg" class="planet-img" style="border-radius:50%" alt="Sun">
+                </div>
+                <h3>The Sun</h3>
+                <div class="planet-info"><small>Yellow Dwarf Star</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg" class="planet-img" style="border-radius:50%" alt="Mercury">
+                </div>
+                <h3>Mercury</h3>
+                <div class="planet-info"><small>Closest to Sun</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg" class="planet-img" style="border-radius:50%" alt="Venus">
+                </div>
+                <h3>Venus</h3>
+                <div class="planet-info"><small>Hottest Planet</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/2/22/Earth_Western_Hemisphere_transparent_background.png" class="planet-img" alt="Earth">
+                </div>
+                <h3>Earth</h3>
+                <div class="planet-info"><small>Our Home</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" class="planet-img" style="border-radius:50%" alt="Mars">
+                </div>
+                <h3>Mars</h3>
+                <div class="planet-info"><small>Red Planet</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" class="planet-img" style="border-radius:50%" alt="Jupiter">
+                </div>
+                <h3>Jupiter</h3>
+                <div class="planet-info"><small>Gas Giant</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg" class="planet-img" style="border-radius:50%; transform: scale(1.3);" alt="Saturn">
+                </div>
+                <h3>Saturn</h3>
+                <div class="planet-info"><small>Ringed Planet</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg" class="planet-img" style="border-radius:50%" alt="Uranus">
+                </div>
+                <h3>Uranus</h3>
+                <div class="planet-info"><small>Ice Giant</small></div>
+            </div>
+
+            <div class="planet-node">
+                <div class="planet-img-wrapper">
+                    <img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg" class="planet-img" style="border-radius:50%" alt="Neptune">
+                </div>
+                <h3>Neptune</h3>
+                <div class="planet-info"><small>Farthest Planet</small></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 5: TIMELINE -->
+    <section id="timeline">
+        <h2 style="text-align: center;">Our <span>Journey</span></h2>
+        <div class="timeline-container">
+            
+            <div class="era">
+                <div class="era-content">
+                    <div class="era-year">3M - 10K BCE</div>
+                    <h3>Tools & Fire</h3>
+                    <div class="era-details">
+                        <p>We learned to shape stones into cutters and control chemical combustion (fire). This provided warmth, protection, and cooked food, allowing our brains to grow.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="era">
+                <div class="era-content">
+                    <div class="era-year">10K - 3K BCE</div>
+                    <h3>Agriculture</h3>
+                    <div class="era-details">
+                        <p>We stopped wandering and started planting. By domesticating plants and animals, we built permanent homes, leading to the first villages.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="era">
+                <div class="era-content">
+                    <div class="era-year">3K BCE - 500 CE</div>
+                    <h3>Ancient Civilizations</h3>
+                    <div class="era-details">
+                        <p>The birth of writing, mathematics, and large-scale architecture (Pyramids, Temples). Empires rose in Mesopotamia, Egypt, China, and Rome.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="era">
+                <div class="era-content">
+                    <div class="era-year">1500 - 1700 CE</div>
+                    <h3>The Renaissance</h3>
+                    <div class="era-details">
+                        <p>A rebirth of art and science. We realized the Earth revolves around the Sun, the printing press spread knowledge, and global navigation connected continents.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="era">
+                <div class="era-content">
+                    <div class="era-year">1700 - 1900 CE</div>
+                    <h3>Industrial Revolution</h3>
+                    <div class="era-details">
+                        <p>We replaced muscle with machines. Steam engines and electricity transformed production, transportation, and daily life.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="era">
+                <div class="era-content">
+                    <div class="era-year">1950 - Present</div>
+                    <h3>The Space & Digital Age</h3>
+                    <div class="era-details">
+                        <p>We split the atom, invented computers, connected the world via the Internet, and left our planet to explore the stars.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p style="opacity:0.7; font-size: 0.8rem; margin-top: 2rem; text-align: center;">End of Transmission.</p>
+    </footer>
+
+    <script>
+        // --- 1. Earth Data & Achievement Toggles ---
+        function toggleCard(element) {
+            const allCards = document.querySelectorAll('.earth-card');
+            allCards.forEach(card => {
+                if(card !== element) card.classList.remove('active');
+            });
+            element.classList.toggle('active');
+        }
+
+        function toggleAch(element) {
+            const allItems = document.querySelectorAll('.ach-item');
+            allItems.forEach(item => {
+                if(item !== element) {
+                    item.classList.remove('active');
+                    item.querySelector('.fa-plus').style.transform = 'rotate(0deg)';
+                }
+            });
+            element.classList.toggle('active');
+            const icon = element.querySelector('.fa-plus');
+            if(element.classList.contains('active')) icon.style.transform = 'rotate(45deg)';
+            else icon.style.transform = 'rotate(0deg)';
+        }
+
+        // --- 2. Timeline Animation ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.era').forEach(era => {
+            observer.observe(era);
+            era.addEventListener('click', () => {
+                era.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
